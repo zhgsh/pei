@@ -1,0 +1,6 @@
+{
+  "name": "SoulMate AI - 灵伴AI陪伴",
+  "description": "Immersive AI companion app inspired by Chai, Character.AI, and CatBox with custom characters, group chats, and affection levels.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
