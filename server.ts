@@ -1,4 +1,5 @@
 import express from 'express';
+import http from 'http';
 import dotenv from 'dotenv';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -206,11 +207,16 @@ app.post('/api/generate-character', async (req, res) => {
   }
 });
 
+const httpServer = http.createServer(app);
+
 // Vite dev server middleware integration
 if (process.env.NODE_ENV !== 'production') {
   const { createServer: createViteServer } = await import('vite');
   const vite = await createViteServer({
-    server: { middlewareMode: true, hmr: process.env.DISABLE_HMR !== 'true' },
+    server: {
+      middlewareMode: true,
+      hmr: process.env.DISABLE_HMR === 'true' ? false : { server: httpServer },
+    },
     appType: 'spa',
   });
   app.use(vite.middlewares);
@@ -221,6 +227,6 @@ if (process.env.NODE_ENV !== 'production') {
   });
 }
 
-app.listen(Number(PORT), '0.0.0.0', () => {
+httpServer.listen(Number(PORT), '0.0.0.0', () => {
   console.log(`SoulMate AI Server running on port ${PORT}`);
 });
